@@ -38,7 +38,7 @@ public class Cliente {
                 }
                 System.out.println("Respuesta servidor: " + linea);
 
-                if (linea.equals("Adios")) {
+                if (linea.equalsIgnoreCase("Adios")) {
                     break;
                 }
             }
