@@ -17,7 +17,7 @@ public class BasicServer {
             while (true) {
                 Socket socketCliente = socketServidor.accept();
                 System.out.println("Conexión aceptada: " + socketCliente);
-                new Prua(socketCliente).start();
+                new Worker(socketCliente).start();
             }
         } catch (IOException e) {
             System.out.println("No puede escuchar en el puerto: " + PORT);

@@ -3,11 +3,11 @@ package RA3.Practica2;
 import java.io.*;
 import java.net.Socket;
 
-public class Prua extends Thread {
+public class Worker extends Thread {
 
     private final Socket socketCliente;
 
-    public Prua(Socket socketCliente) {
+    public Worker(Socket socketCliente) {
         this.socketCliente = socketCliente;
     }
 
