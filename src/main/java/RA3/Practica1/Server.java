@@ -15,10 +15,10 @@ public class Server {
                 Socket socketCliente = socketServidor.accept();
                 try (BufferedReader entrada = new BufferedReader(new InputStreamReader(socketCliente.getInputStream()));
                      PrintWriter salida = new PrintWriter(new BufferedWriter(new OutputStreamWriter(socketCliente.getOutputStream())), true)) {
-                    System.out.println("Cliente conectado: " + socketCliente.getInetAddress().getHostAddress());
+                    System.out.println("Cliente conectado: " + socketCliente);
                     String str;
                     while ((str = entrada.readLine()) != null) {
-                        System.out.println(socketCliente.getInetAddress().getHostAddress() + " - Cliente: " + str);
+                        System.out.println(socketCliente + " - Cliente: " + str);
                         salida.println(str);
                         if (str.equals("Adios")) {
                             break;
@@ -27,7 +27,7 @@ public class Server {
                 } catch (IOException e) {
                     System.out.println("IOException: " + e.getMessage());
                 } finally {
-                    System.out.println("Cliente desconectado: " + socketCliente.getInetAddress().getHostAddress());
+                    System.out.println("Cliente desconectado: " + socketCliente);
                 }
             }
         } catch (IOException e) {
