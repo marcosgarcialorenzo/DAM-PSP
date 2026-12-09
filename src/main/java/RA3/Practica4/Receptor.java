@@ -6,9 +6,10 @@ import java.net.MulticastSocket;
 import java.nio.charset.StandardCharsets;
 
 public class Receptor extends Thread {
-private final MulticastSocket socket;
 
-    Receptor(MulticastSocket socket) {
+    private final MulticastSocket socket;
+
+    public Receptor(MulticastSocket socket) {
         this.socket = socket;
     }
 
@@ -18,14 +19,14 @@ private final MulticastSocket socket;
         try {
             while (true) {
                 DatagramPacket recibido = new DatagramPacket(buf, buf.length);
-                socket.receive(recibido);
-                String mensaje = new String(recibido.getData(), 0, recibido.getLength(), StandardCharsets.UTF_8);
+                socket.receive(recibido);   // BLOQUEA hasta que llega algo al grupo
+                // Solo los bytes recibidos (getLength), en UTF-8
+                String mensaje = new String(recibido.getData(), 0, recibido.getLength(),
+                        StandardCharsets.UTF_8);
                 System.out.println(mensaje);
-                // TODO 2: crea el DatagramPacket sobre buf, haz socket.receive(...) y muestra
-                //         el mensaje usando solo los bytes recibidos (getLength), en UTF-8
             }
         } catch (IOException e) {
-            // Socket cerrado: el usuario ha escrito "salir". Terminamos el hilo sin más.
+            // Socket cerrado al salir el usuario: el hilo termina sin más
         }
     }
 }
