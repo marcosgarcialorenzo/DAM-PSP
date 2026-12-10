@@ -1,8 +1,7 @@
-package RA3.Practica1;
+package RA3.PracticaTCPMultiHilo;
 
 import java.io.*;
 import java.net.Socket;
-import java.net.UnknownHostException;
 import java.util.Scanner;
 
 public class Cliente {
@@ -29,8 +28,6 @@ public class Cliente {
                     break;
                 }
             }
-        } catch (UnknownHostException e) {
-            throw new RuntimeException(e);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
