@@ -1,4 +1,4 @@
-package RA3.Practica4;
+package RA3.PracticaMulticast;
 
 import java.io.IOException;
 import java.net.*;
