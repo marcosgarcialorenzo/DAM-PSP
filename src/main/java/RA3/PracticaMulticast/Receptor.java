@@ -15,18 +15,22 @@ public class Receptor extends Thread {
 
     @Override
     public void run() {
+        // El array actua como memoria temporal para cada datagrama recibido.
         byte[] buf = new byte[1024];
         try {
             while (true) {
                 DatagramPacket recibido = new DatagramPacket(buf, buf.length);
-                socket.receive(recibido);   // BLOQUEA hasta que llega algo al grupo
-                // Solo los bytes recibidos (getLength), en UTF-8
+                // receive bloquea el hilo hasta que llega un datagrama por el puerto multicast.
+                socket.receive(recibido);
+                // getLength evita mostrar bytes vacios que hayan quedado en el array de 1024 posiciones.
+                // La decodificacion UTF-8 permite interpretar correctamente texto en espanol.
                 String mensaje = new String(recibido.getData(), 0, recibido.getLength(),
                         StandardCharsets.UTF_8);
                 System.out.println(mensaje);
             }
         } catch (IOException e) {
-            // Socket cerrado al salir el usuario: el hilo termina sin más
+            // Al cerrarse el socket desde el hilo principal, receive puede lanzar IOException.
+            // En ese caso no se muestra un error: indica que el receptor ha terminado correctamente.
         }
     }
 }
